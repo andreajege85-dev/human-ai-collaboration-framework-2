@@ -1,0 +1,15 @@
+{
+  "name": "human-ai-collaboration-framework-2",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "description": "Standalone, privacy-preserving Human–AI Collaboration Framework 2.0",
+  "scripts": {
+    "test": "node tests/rules.cjs && node tests/app.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1"
+  }
+}
