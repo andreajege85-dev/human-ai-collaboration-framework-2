@@ -8,7 +8,10 @@
   <title>Human–AI Collaboration Framework 2.0</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="decision-lab.css">
   <script src="decision-rules.js" defer></script>
+  <script src="lab-data.js" defer></script>
+  <script src="decision-lab.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -16,8 +19,11 @@
   <div class="page-shell">
     <header class="site-header">
       <a class="brand" href="#landing" aria-label="AE / Learning Design — Home"><span class="monogram">AE</span><span class="brand-divider" aria-hidden="true">/</span><span class="brand-name">Learning Design</span></a>
-      <span class="edition">Framework <span>2.0</span></span>
+      <span class="edition">The Collaboration Compass</span>
     </header>
+    <nav class="framework-nav" aria-label="Learning journey">
+      <a href="#landing">Home</a><a href="#assessment">The Collaboration Compass</a><a href="#lab">The Decision Lab</a>
+    </nav>
 
     <main id="main" tabindex="-1">
       <section id="landing" class="hero" aria-labelledby="hero-title">
@@ -25,7 +31,7 @@
           <p class="eyebrow"><span aria-hidden="true"></span> Human–AI Collaboration Framework 2.0</p>
           <h1 id="hero-title">The Art of<br>Intelligent<br><em>Collaboration</em></h1>
           <p class="intro">A thoughtful approach to working with AI. Discover when to automate, when to augment, and when to keep work human-led.</p>
-          <a class="button" href="#assessment">Explore the Framework</a>
+          <a class="button" href="#assessment">Explore The Collaboration Compass</a>
           <p class="supporting">Human judgment at the heart of every decision.</p>
         </div>
         <div class="visual" aria-hidden="true">
@@ -37,6 +43,8 @@
 
       <section id="assessment" class="assessment" aria-labelledby="assessment-title" hidden></section>
       <section id="results" class="results" aria-labelledby="results-title" hidden></section>
+      <section id="decision-lab" class="decision-lab" aria-labelledby="lab-title" hidden></section>
+      <template id="compass-history">
       <section id="evolution" class="evolution" aria-labelledby="evolution-title">
         <p class="eyebrow"><span aria-hidden="true"></span> A continuing practice</p>
         <h2 id="evolution-title">From Week 6 to Framework 2.0.</h2>
@@ -45,6 +53,7 @@
           <div><p>This version adds more nuanced risk assessment, explicit privacy and data sensitivity considerations, verification after AI produces an output, reflection on learning and dependence, and reassessment as the collaboration evolves.</p><a class="text-link" href="https://andreajege85-dev.github.io/human-ai-decision-framework/" target="_blank" rel="noopener noreferrer">Visit the original Week 6 framework <span class="new-tab">(opens in a new tab)</span></a></div>
         </div>
       </section>
+      </template>
       <noscript><p class="notice">Enable JavaScript to use the assessment. Your responses stay in this browser and are not sent to a server.</p></noscript>
     </main>
 

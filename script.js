@@ -5,10 +5,12 @@
   const reflection = {};
   let followUp = null;
   let currentQuestion = 0;
+  let lastScreenRoute = window.location.hash === '#main' ? '#landing' : window.location.hash;
   const landing = document.getElementById('landing');
   const assessment = document.getElementById('assessment');
   const results = document.getElementById('results');
-  const evolution = document.getElementById('evolution');
+  const compassHistory = document.getElementById('compass-history');
+  const lab = document.getElementById('decision-lab');
   const list = items => `<ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
   const ordered = items => `<ol>${items.map(item => `<li>${item}</li>`).join('')}</ol>`;
   const complete = () => rules.questions.every(q => answers[q.id]);
@@ -37,7 +39,7 @@
     const q = rules.questions[currentQuestion];
     assessment.innerHTML = `
       <div class="screen-top"><a class="text-link" href="#landing">Return home</a><button type="button" class="quiet-button" data-action="restart">Start over</button></div>
-      <p class="eyebrow"><span aria-hidden="true"></span> A considered decision</p>
+      <p class="eyebrow"><span aria-hidden="true"></span> The Collaboration Compass</p>
       <div class="progress-meta"><span>Question ${currentQuestion + 1} of 6</span><span>${q.name}</span></div>
       <progress max="6" value="${currentQuestion + 1}" aria-label="Assessment question ${currentQuestion + 1} of 6"></progress>
       <h1 id="assessment-title" tabindex="-1">${q.text}</h1>
@@ -99,7 +101,9 @@
         </form>
         <div id="reflection-print" class="print-only"></div>
         <div id="follow-up" class="follow-up" hidden></div>
-      </section>`;
+      </section>
+      ${compassHistory.innerHTML}
+      <aside class="lab-results-entry no-print" aria-labelledby="lab-results-title"><p class="eyebrow"><span aria-hidden="true"></span> Your next learning activity</p><h2 id="lab-results-title">Put The Collaboration Compass into practice.</h2><p>You have explored how to determine human and AI responsibilities. Next, apply those principles in The Decision Lab through three branching scenarios and reflection. Your Compass answers remain here while you practice.</p><a class="button" href="#lab">Enter The Decision Lab</a></aside>`;
     results.querySelector('[data-action="restart"]').addEventListener('click', reset);
     document.getElementById('print-results').addEventListener('click', () => { updateReflectionPrint(); window.print(); });
     document.getElementById('copy-results').addEventListener('click', copyResults);
@@ -153,8 +157,15 @@
     }
   }
   function render(moveFocus) {
-    const hash = window.location.hash;
-    let screen = hash === '#results' ? 'results' : /^#assessment(?:\/[1-6])?$/.test(hash) ? 'assessment' : 'landing';
+    let hash = window.location.hash;
+    // A skip-to-content anchor moves focus; it must not switch learning screens.
+    if (hash === '#main') {
+      hash = lastScreenRoute || '#landing';
+      history.replaceState(null,'',hash);
+      if (document.body.dataset.screen) { document.getElementById('main').focus(); return; }
+    }
+    lastScreenRoute = hash;
+    let screen = window.DecisionLab && window.DecisionLab.isRoute(hash) ? 'lab' : hash === '#results' ? 'results' : /^#assessment(?:\/[1-6])?$/.test(hash) ? 'assessment' : 'landing';
     if (screen === 'results' && !complete()) {
       history.replaceState(null,'','#assessment/' + (rules.questions.findIndex(q => !answers[q.id]) + 1));
       screen = 'assessment';
@@ -162,8 +173,14 @@
     landing.hidden = screen !== 'landing';
     assessment.hidden = screen !== 'assessment';
     results.hidden = screen !== 'results';
-    evolution.hidden = screen !== 'landing';
+    lab.hidden = screen !== 'lab';
     document.body.dataset.screen = screen;
+    document.querySelector('.edition').textContent = screen === 'lab' ? 'The Decision Lab' : 'The Collaboration Compass';
+    document.querySelectorAll('.framework-nav a').forEach(link => {
+      if (link.getAttribute('href') === (screen === 'lab' ? '#lab' : screen === 'landing' ? '#landing' : '#assessment')) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    });
+    if (screen === 'lab') { window.DecisionLab.render(window.location.hash,moveFocus); return; }
     if (screen === 'assessment') {
       const requested = Number(window.location.hash.split('/')[1] || 1) - 1;
       const firstMissing = rules.questions.findIndex(q => !answers[q.id]);
@@ -172,7 +189,7 @@
       renderQuestion();
     }
     if (screen === 'results') renderResults();
-    document.title = (screen === 'landing' ? '' : screen === 'assessment' ? 'Assessment | ' : 'Your Recommendation | ') + 'Human–AI Collaboration Framework 2.0';
+    document.title = (screen === 'landing' ? '' : screen === 'assessment' ? 'The Collaboration Compass | ' : 'Your Recommendation | ') + 'Human–AI Collaboration Framework 2.0';
     if (moveFocus) focusScreen(screen === 'landing' ? 'main' : screen === 'assessment' ? 'assessment-title' : 'results-title');
   }
   window.addEventListener('hashchange', () => render(true));
